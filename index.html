@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ARCHIVE · KHUFIYA — Music release showcase." />
+  <meta name="theme-color" content="#080807" />
+  <title>ARCHIVE · KHUFIYA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23161513' stroke='%23e8e1d5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e1d5' stroke-opacity='.35' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23080807' stroke='%23e8e1d5' stroke-opacity='.7' stroke-width='1'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-view="disc" data-playing="false" data-art-zoom="false">
+  <!-- Layered atmospheric backgrounds matching reference imagery -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-layer bg-disc-swirl"></div>
+    <div class="bg-layer bg-cover-wash"></div>
+    <div class="bg-horizon-strip"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- Minimal top bar -->
+  <header class="topbar">
+    <button
+      id="backToDiscBtn"
+      class="topbar-btn back-btn"
+      type="button"
+      aria-label="Return to CD view"
+      tabindex="-1"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+      </svg>
+      <span>Disc</span>
+    </button>
+
+    <h1 class="topbar-mark">ARCHIVE · KHUFIYA</h1>
+  </header>
+
+  <!-- Main stage -->
+  <main class="stage">
+    <!-- VIEW 1: Centered Physical CD Showcase -->
+    <section id="discView" class="view view-disc" aria-label="CD showcase">
+      <div class="disc-pedestal">
+        <button
+          id="cdTrigger"
+          class="cd-button"
+          type="button"
+          aria-label="Open player"
+        >
+          <span class="cd-shadow" aria-hidden="true"></span>
+          <span class="cd-tilt" id="cdTilt">
+            <span class="cd-spin-shell" id="cdSpinShell">
+              <span class="cd-surface"></span>
+              <span class="cd-engraving" aria-hidden="true">
+                <svg viewBox="0 0 300 300" width="100%" height="100%">
+                  <defs>
+                    <path id="ringTop" d="M 150,150 m -98,0 a 98,98 0 1,1 196,0" />
+                    <path id="ringBottom" d="M 150,150 m 98,0 a 98,98 0 1,1 -196,0" />
+                  </defs>
+                  <text class="cd-ring-text">
+                    <textPath href="#ringTop" startOffset="50%" text-anchor="middle">
+                      ARCHIVE · KHUFIYA · SIDE A
+                    </textPath>
+                  </text>
+                  <text class="cd-ring-text">
+                    <textPath href="#ringBottom" startOffset="50%" text-anchor="middle">
+                      PRESSING 001 · STEREO
+                    </textPath>
+                  </text>
+                </svg>
+              </span>
+            </span>
+            <!-- Stationary optical glass sheen & polycarbonate center -->
+            <span class="cd-sheen" aria-hidden="true"></span>
+            <span class="cd-rim" aria-hidden="true"></span>
+            <span class="cd-clear-ring" aria-hidden="true"></span>
+            <span class="cd-spindle" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <div class="disc-caption">
+          <p class="disc-hint">Click disc to play</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Spotify-Style Music Player -->
+    <section id="playerView" class="view view-player" aria-label="Music player" aria-hidden="true">
+      <div class="player-shell">
+        <!-- Artwork unit: cover art on top, tactile CD peeking out subtly while playing -->
+        <div class="artwork-stage">
+          <div class="sleeve-disc-peek" aria-hidden="true">
+            <div class="peek-spin">
+              <span class="cd-surface"></span>
+              <span class="cd-clear-ring"></span>
+              <span class="cd-spindle"></span>
+            </div>
+            <span class="cd-sheen"></span>
+          </div>
+
+          <figure
+            id="coverFrame"
+            class="cover-frame"
+            role="button"
+            tabindex="0"
+            aria-label="Enlarge cover artwork"
+          >
+            <img
+              id="coverArt"
+              class="cover-image"
+              src="assets/cover-kmba.png"
+              alt="KMBA cover artwork reading khufiya over distressed halftone texture"
+              draggable="false"
+            />
+            <span class="cover-gloss" aria-hidden="true"></span>
+          </figure>
+        </div>
+
+        <!-- Track information -->
+        <div class="track-meta">
+          <div class="track-headings">
+            <h2 class="track-title" id="trackTitle">KMBA</h2>
+            <p class="track-subtitle" id="trackSubtitle">khufiya · Single</p>
+          </div>
+        </div>
+
+        <!-- Subtle audio-reactive waveform -->
+        <div class="waveform-wrap" aria-hidden="true">
+          <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+        </div>
+
+        <!-- Seekable progression bar -->
+        <div class="progress-block">
+          <div
+            id="progressTrack"
+            class="progress-track"
+            role="slider"
+            tabindex="0"
+            aria-label="Seek position"
+            aria-valuemin="0"
+            aria-valuemax="0"
+            aria-valuenow="0"
+            aria-valuetext="0:00"
+          >
+            <div class="progress-tooltip" id="progressTooltip" aria-hidden="true">0:00</div>
+            <div class="progress-rail">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+
+          <div class="time-row">
+            <span id="currentTime" class="time-label">0:00</span>
+            <span id="durationTime" class="time-label">--:--</span>
+          </div>
+        </div>
+
+        <!-- Single Play / Pause control -->
+        <div class="control-row">
+          <button
+            id="playPauseBtn"
+            class="play-pause-btn"
+            type="button"
+            aria-label="Play KMBA"
+          >
+            <span class="btn-halo" aria-hidden="true"></span>
+            <span class="icon-wrap" aria-hidden="true">
+              <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5.25V18.75L19 12L8 5.25Z" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <rect x="6.5" y="5" width="4" height="14" rx="1" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Shown only if the audio file cannot be found or played -->
+        <p class="player-note" id="audioStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enlarged Cover Artwork Lightbox -->
+  <div id="artLightbox" class="art-lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged cover artwork">
+    <div class="art-lightbox-frame">
+      <img
+        class="art-lightbox-image"
+        src="assets/cover-kmba.png"
+        alt="Enlarged KMBA cover artwork reading khufiya"
+        draggable="false"
+      />
+      <span class="cover-gloss" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- Audio element wired to your song via TRACK_CONFIG.audioSrc in app.js -->
+  <audio id="audioEl" preload="metadata"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
